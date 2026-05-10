@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokopaedi - Product Detail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purple: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+              950: '#3b0764',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-purple-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
+          Tokopaedi
+        </a>
+        <div class="hidden md:flex flex-1 max-w-lg mx-8">
+          <div class="relative w-full">
+            <input type="text" placeholder="Search products..." 
+              class="form-input w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-full bg-gray-50 focus:bg-white transition">
+            <img src="assets/icons/search.svg" alt="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 opacity-40">
+          </div>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="nav-link text-sm font-medium text-gray-600 hover:text-purple-600 transition pb-1">Home</a>
+          <a href="checkout.html" class="relative p-2 hover:bg-purple-50 rounded-full transition">
+            <img src="assets/icons/cart.svg" alt="cart" class="w-6 h-6">
+            <span class="badge">3</span>
+          </a>
+          <a href="login.html" class="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-purple-700 transition">
+            <img src="assets/icons/user-white.svg" alt="user" class="w-4 h-4">
+            Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <nav class="flex items-center gap-2 text-sm text-gray-500">
+      <a href="index.html" class="hover:text-purple-600 transition">Home</a>
+      <span>/</span>
+      <a href="#" class="hover:text-purple-600 transition">Electronics</a>
+      <span>/</span>
+      <span class="text-purple-600 font-medium">Wireless Headphones Pro</span>
+    </nav>
+  </div>
+
+  <!-- Product Detail Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Product Images -->
+      <div class="space-y-4">
+        <!-- Main Image -->
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 aspect-square flex items-center justify-center">
+          <img id="mainImage" src="assets/images/product-1.png" alt="Wireless Headphones Pro" class="w-full h-full object-contain">
+        </div>
+        <!-- Thumbnail Gallery -->
+        <div class="grid grid-cols-4 gap-3">
+          <button onclick="changeImage('assets/images/product-1.png')" class="bg-white rounded-lg p-3 border-2 border-purple-500 aspect-square flex items-center justify-center">
+            <img src="assets/images/product-1.png" alt="Thumbnail 1" class="w-full h-full object-contain">
+          </button>
+          <button onclick="changeImage('assets/images/product-1-b.png')" class="bg-white rounded-lg p-3 border border-gray-200 hover:border-purple-300 transition aspect-square flex items-center justify-center">
+            <img src="assets/images/product-1-b.png" alt="Thumbnail 2" class="w-full h-full object-contain">
+          </button>
+          <button onclick="changeImage('assets/images/product-1-c.png')" class="bg-white rounded-lg p-3 border border-gray-200 hover:border-purple-300 transition aspect-square flex items-center justify-center">
+            <img src="assets/images/product-1-c.png" alt="Thumbnail 3" class="w-full h-full object-contain">
+          </button>
+          <button onclick="changeImage('assets/images/product-1-d.png')" class="bg-white rounded-lg p-3 border border-gray-200 hover:border-purple-300 transition aspect-square flex items-center justify-center">
+            <img src="assets/images/product-1-d.png" alt="Thumbnail 4" class="w-full h-full object-contain">
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="space-y-6">
+        <div>
+          <span class="text-sm font-medium text-purple-600 bg-purple-50 px-3 py-1 rounded-full">Electronics</span>
+          <h1 class="text-3xl font-bold text-gray-800 mt-4 mb-2">Wireless Headphones Pro</h1>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1">
+              <img src="assets/icons/star.svg" alt="star" class="w-5 h-5">
+              <img src="assets/icons/star.svg" alt="star" class="w-5 h-5">
+              <img src="assets/icons/star.svg" alt="star" class="w-5 h-5">
+              <img src="assets/icons/star.svg" alt="star" class="w-5 h-5">
+              <img src="assets/icons/star-half.svg" alt="star" class="w-5 h-5">
+            </div>
+            <span class="text-sm text-gray-500">4.8 (124 reviews)</span>
+            <span class="text-sm text-green-600 font-medium">In Stock</span>
+          </div>
+        </div>
+
+        <div class="flex items-baseline gap-3">
+          <span class="text-4xl font-bold text-purple-700">$149.99</span>
+          <span class="text-xl text-gray-400 line-through">$199.99</span>
+          <span class="bg-red-100 text-red-600 text-sm font-medium px-2 py-0.5 rounded-full">-25%</span>
+        </div>
+
+        <p class="text-gray-600 leading-relaxed">
+          Experience unparalleled audio quality with our Wireless Headphones Pro. Featuring advanced noise cancellation, 
+          premium drivers, and up to 40 hours of battery life. Perfect for music lovers and professionals alike.
+        </p>
+
+        <!-- Product Options -->
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Color</label>
+            <div class="flex gap-3">
+              <button class="w-10 h-10 rounded-full bg-gray-900 border-2 border-purple-500 ring-2 ring-purple-200"></button>
+              <button class="w-10 h-10 rounded-full bg-white border-2 border-gray-200 hover:border-purple-300 transition"></button>
+              <button class="w-10 h-10 rounded-full bg-purple-600 border-2 border-gray-200 hover:border-purple-300 transition"></button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
+            <div class="flex items-center gap-3">
+              <button onclick="updateQty(-1)" class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center hover:bg-purple-100 transition text-purple-700 font-bold text-xl">-</button>
+              <span id="quantity" class="w-12 text-center font-semibold text-lg">1</span>
+              <button onclick="updateQty(1)" class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center hover:bg-purple-100 transition text-purple-700 font-bold text-xl">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4 pt-4">
+          <a href="checkout.html" class="btn-primary flex-1 py-4 text-white font-semibold rounded-xl text-center text-lg">
+            Buy Now
+          </a>
+          <button onclick="addToCart()" class="btn-secondary flex-1 py-4 font-semibold rounded-xl text-lg flex items-center justify-center gap-2">
+            <img src="assets/icons/cart.svg" alt="cart" class="w-5 h-5">
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Product Features -->
+        <div class="border-t border-gray-100 pt-6 space-y-3">
+          <div class="flex items-center gap-3 text-sm text-gray-600">
+            <img src="assets/icons/truck.svg" alt="shipping" class="w-5 h-5 opacity-60">
+            <span>Free shipping on orders over $100</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-gray-600">
+            <img src="assets/icons/shield.svg" alt="warranty" class="w-5 h-5 opacity-60">
+            <span>2-year warranty included</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-gray-600">
+            <img src="assets/icons/refresh.svg" alt="return" class="w-5 h-5 opacity-60">
+            <span>30-day easy returns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Details Tabs -->
+    <div class="mt-16 bg-white rounded-2xl border border-gray-100 p-8">
+      <div class="flex border-b border-gray-200 mb-6">
+        <button onclick="switchDetailTab('description')" id="descTab" class="px-6 pb-3 font-medium tab-active">Description</button>
+        <button onclick="switchDetailTab('specs')" id="specsTab" class="px-6 pb-3 font-medium text-gray-400 hover:text-purple-500 transition">Specifications</button>
+        <button onclick="switchDetailTab('reviews')" id="reviewsTab" class="px-6 pb-3 font-medium text-gray-400 hover:text-purple-500 transition">Reviews (124)</button>
+      </div>
+
+      <div id="descContent">
+        <h3 class="text-lg font-semibold text-gray-800 mb-3">About This Product</h3>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          The Wireless Headphones Pro is designed for audiophiles who demand the best. With our proprietary 40mm custom drivers, 
+          you'll experience crystal-clear highs, rich mids, and deep bass that brings your music to life.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Our advanced Active Noise Cancellation (ANC) technology blocks out ambient noise, allowing you to focus on what matters. 
+          Whether you're in a busy office, commuting, or working from home, enjoy your audio in peace.
+        </p>
+        <ul class="list-disc list-inside text-gray-600 space-y-2">
+          <li>Premium 40mm custom dynamic drivers</li>
+          <li>Advanced Active Noise Cancellation</li>
+          <li>40-hour battery life with ANC on</li>
+          <li>Bluetooth 5.3 with multipoint connection</li>
+          <li>Foldable design with premium carrying case</li>
+          <li>Built-in microphone with AI noise reduction</li>
+        </ul>
+      </div>
+
+      <div id="specsContent" class="hidden">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-gray-100">
+            <tr><td class="py-3 font-medium text-gray-700 w-1/3">Brand</td><td class="py-3 text-gray-600">Tokopaedi Audio</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Driver Size</td><td class="py-3 text-gray-600">40mm Custom Dynamic</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Frequency Response</td><td class="py-3 text-gray-600">20Hz - 40kHz</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Bluetooth</td><td class="py-3 text-gray-600">5.3</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Battery Life</td><td class="py-3 text-gray-600">40 hours (ANC on)</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Charging</td><td class="py-3 text-gray-600">USB-C, 10min = 3hrs playback</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Weight</td><td class="py-3 text-gray-600">250g</td></tr>
+            <tr><td class="py-3 font-medium text-gray-700">Color Options</td><td class="py-3 text-gray-600">Black, White, Purple</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="reviewsContent" class="hidden space-y-6">
+        <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+          <div class="w-10 h-10 bg-purple-200 rounded-full flex items-center justify-center font-semibold text-purple-700">J</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1">
+              <h4 class="font-medium text-gray-800">John D.</h4>
+              <span class="text-xs text-gray-400">2 days ago</span>
+            </div>
+            <div class="flex items-center gap-1 mb-2">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+            </div>
+            <p class="text-gray-600 text-sm">Amazing sound quality! The noise cancellation is top-notch. Best headphones I've ever owned.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+          <div class="w-10 h-10 bg-purple-200 rounded-full flex items-center justify-center font-semibold text-purple-700">S</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1">
+              <h4 class="font-medium text-gray-800">Sarah M.</h4>
+              <span class="text-xs text-gray-400">1 week ago</span>
+            </div>
+            <div class="flex items-center gap-1 mb-2">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star.svg" alt="star" class="w-4 h-4">
+              <img src="assets/icons/star-half.svg" alt="star" class="w-4 h-4">
+            </div>
+            <p class="text-gray-600 text-sm">Very comfortable for long sessions. Battery life is incredible. Would definitely recommend!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-100 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="text-center text-sm text-gray-400">
+        <p>&copy; 2026 Tokopaedi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function changeImage(src) {
+      document.getElementById('mainImage').src = src;
+    }
+
+    function switchDetailTab(tab) {
+      const tabs = ['desc', 'specs', 'reviews'];
+      tabs.forEach(t => {
+        document.getElementById(t + 'Content').classList.add('hidden');
+        document.getElementById(t + 'Tab').classList.remove('tab-active');
+        document.getElementById(t + 'Tab').classList.add('text-gray-400');
+      });
+      document.getElementById(tab + 'Content').classList.remove('hidden');
+      document.getElementById(tab + 'Tab').classList.add('tab-active');
+      document.getElementById(tab + 'Tab').classList.remove('text-gray-400');
+    }
+
+    let qty = 1;
+    function updateQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('quantity').textContent = qty;
+    }
+
+    function addToCart() {
+      alert('Product added to cart!');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokopaedi - Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purple: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+              950: '#3b0764',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-purple-50 min-h-screen">
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-100 fixed h-full z-40">
+      <div class="p-6">
+        <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
+          Tokopaedi
+        </a>
+        <p class="text-xs text-gray-400 mt-1">Admin Dashboard</p>
+      </div>
+
+      <nav class="px-4 space-y-1">
+        <a href="#" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium">
+          <img src="assets/icons/dashboard.svg" alt="dashboard" class="w-5 h-5 opacity-60">
+          Dashboard
+        </a>
+        <a href="#" onclick="showSection('products')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600">
+          <img src="assets/icons/package.svg" alt="products" class="w-5 h-5 opacity-60">
+          Products
+        </a>
+        <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600">
+          <img src="assets/icons/shopping-bag.svg" alt="orders" class="w-5 h-5 opacity-60">
+          Orders
+        </a>
+        <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600">
+          <img src="assets/icons/users.svg" alt="customers" class="w-5 h-5 opacity-60">
+          Customers
+        </a>
+        <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600">
+          <img src="assets/icons/bar-chart.svg" alt="analytics" class="w-5 h-5 opacity-60">
+          Analytics
+        </a>
+        <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600">
+          <img src="assets/icons/settings.svg" alt="settings" class="w-5 h-5 opacity-60">
+          Settings
+        </a>
+      </nav>
+
+      <div class="absolute bottom-6 left-4 right-4">
+        <a href="login.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-500 hover:bg-red-50 rounded-lg transition">
+          <img src="assets/icons/logout.svg" alt="logout" class="w-5 h-5 opacity-60">
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64">
+      <!-- Top Bar -->
+      <header class="bg-white border-b border-gray-100 sticky top-0 z-30">
+        <div class="flex items-center justify-between px-8 py-4">
+          <div>
+            <h1 class="text-xl font-bold text-gray-800">Dashboard</h1>
+            <p class="text-sm text-gray-500">Welcome back, Admin</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <button class="relative p-2 hover:bg-purple-50 rounded-full transition">
+              <img src="assets/icons/bell.svg" alt="notifications" class="w-6 h-6">
+              <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+            </button>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">A</div>
+              <span class="text-sm font-medium text-gray-700">Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="p-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="bg-white rounded-xl p-6 border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                <img src="assets/icons/dollar.svg" alt="revenue" class="w-6 h-6">
+              </div>
+              <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">+12.5%</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">$45,231</h3>
+            <p class="text-sm text-gray-500 mt-1">Total Revenue</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <img src="assets/icons/shopping-bag.svg" alt="orders" class="w-6 h-6">
+              </div>
+              <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">+8.2%</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">1,245</h3>
+            <p class="text-sm text-gray-500 mt-1">Total Orders</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                <img src="assets/icons/users.svg" alt="customers" class="w-6 h-6">
+              </div>
+              <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">+5.3%</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">3,847</h3>
+            <p class="text-sm text-gray-500 mt-1">Customers</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                <img src="assets/icons/package.svg" alt="products" class="w-6 h-6">
+              </div>
+              <span class="text-xs font-medium text-orange-600 bg-orange-50 px-2 py-1 rounded-full">+2.1%</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">156</h3>
+            <p class="text-sm text-gray-500 mt-1">Products</p>
+          </div>
+        </div>
+
+        <!-- Product Management Section -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 mb-8">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold text-gray-800">Product Management</h2>
+            <button onclick="openAddProductModal()" class="btn-primary px-5 py-2.5 text-white text-sm font-medium rounded-lg flex items-center gap-2">
+              <img src="assets/icons/plus.svg" alt="add" class="w-4 h-4">
+              Add Product
+            </button>
+          </div>
+
+          <!-- Product Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-gray-100">
+                  <th class="text-left py-3 px-4 font-semibold text-gray-600">Product</th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-600">Category</th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-600">Price</th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-600">Stock</th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-600">Status</th>
+                  <th class="text-right py-3 px-4 font-semibold text-gray-600">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody">
+                <tr class="border-b border-gray-50 hover:bg-purple-50/50 transition">
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-gray-100 rounded-lg p-1">
+                        <img src="assets/images/product-1.png" alt="product" class="w-full h-full object-contain">
+                      </div>
+                      <span class="font-medium text-gray-800">Wireless Headphones Pro</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-gray-600">Electronics</td>
+                  <td class="py-3 px-4 font-medium text-gray-800">$149.99</td>
+                  <td class="py-3 px-4 text-gray-600">234</td>
+                  <td class="py-3 px-4">
+                    <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Active</span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <button class="p-1.5 hover:bg-purple-100 rounded transition" title="Edit">
+                      <img src="assets/icons/edit.svg" alt="edit" class="w-4 h-4">
+                    </button>
+                    <button class="p-1.5 hover:bg-red-100 rounded transition" title="Delete">
+                      <img src="assets/icons/trash.svg" alt="delete" class="w-4 h-4">
+                    </button>
+                  </td>
+                </tr>
+                <tr class="border-b border-gray-50 hover:bg-purple-50/50 transition">
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-gray-100 rounded-lg p-1">
+                        <img src="assets/images/product-2.png" alt="product" class="w-full h-full object-contain">
+                      </div>
+                      <span class="font-medium text-gray-800">Smart Watch Ultra</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-gray-600">Electronics</td>
+                  <td class="py-3 px-4 font-medium text-gray-800">$299.99</td>
+                  <td class="py-3 px-4 text-gray-600">89</td>
+                  <td class="py-3 px-4">
+                    <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Active</span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <button class="p-1.5 hover:bg-purple-100 rounded transition" title="Edit">
+                      <img src="assets/icons/edit.svg" alt="edit" class="w-4 h-4">
+                    </button>
+                    <button class="p-1.5 hover:bg-red-100 rounded transition" title="Delete">
+                      <img src="assets/icons/trash.svg" alt="delete" class="w-4 h-4">
+                    </button>
+                  </td>
+                </tr>
+                <tr class="border-b border-gray-50 hover:bg-purple-50/50 transition">
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-gray-100 rounded-lg p-1">
+                        <img src="assets/images/product-3.png" alt="product" class="w-full h-full object-contain">
+                      </div>
+                      <span class="font-medium text-gray-800">Running Shoes Air Max</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-gray-600">Sports</td>
+                  <td class="py-3 px-4 font-medium text-gray-800">$89.99</td>
+                  <td class="py-3 px-4 text-gray-600">56</td>
+                  <td class="py-3 px-4">
+                    <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Active</span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <button class="p-1.5 hover:bg-purple-100 rounded transition" title="Edit">
+                      <img src="assets/icons/edit.svg" alt="edit" class="w-4 h-4">
+                    </button>
+                    <button class="p-1.5 hover:bg-red-100 rounded transition" title="Delete">
+                      <img src="assets/icons/trash.svg" alt="delete" class="w-4 h-4">
+                    </button>
+                  </td>
+                </tr>
+                <tr class="border-b border-gray-50 hover:bg-purple-50/50 transition">
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-gray-100 rounded-lg p-1">
+                        <img src="assets/images/product-4.png" alt="product" class="w-full h-full object-contain">
+                      </div>
+                      <span class="font-medium text-gray-800">Premium Leather Backpack</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-gray-600">Fashion</td>
+                  <td class="py-3 px-4 font-medium text-gray-800">$79.99</td>
+                  <td class="py-3 px-4 text-red-500 font-medium">3</td>
+                  <td class="py-3 px-4">
+                    <span class="text-xs font-medium text-orange-600 bg-orange-50 px-2 py-1 rounded-full">Low Stock</span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <button class="p-1.5 hover:bg-purple-100 rounded transition" title="Edit">
+                      <img src="assets/icons/edit.svg" alt="edit" class="w-4 h-4">
+                    </button>
+                    <button class="p-1.5 hover:bg-red-100 rounded transition" title="Delete">
+                      <img src="assets/icons/trash.svg" alt="delete" class="w-4 h-4">
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-purple-50/50 transition">
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-gray-100 rounded-lg p-1">
+                        <img src="assets/images/product-5.png" alt="product" class="w-full h-full object-contain">
+                      </div>
+                      <span class="font-medium text-gray-800">Luxury Skincare Set</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-gray-600">Beauty</td>
+                  <td class="py-3 px-4 font-medium text-gray-800">$59.99</td>
+                  <td class="py-3 px-4 text-gray-600">0</td>
+                  <td class="py-3 px-4">
+                    <span class="text-xs font-medium text-red-600 bg-red-50 px-2 py-1 rounded-full">Out of Stock</span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <button class="p-1.5 hover:bg-purple-100 rounded transition" title="Edit">
+                      <img src="assets/icons/edit.svg" alt="edit" class="w-4 h-4">
+                    </button>
+                    <button class="p-1.5 hover:bg-red-100 rounded transition" title="Delete">
+                      <img src="assets/icons/trash.svg" alt="delete" class="w-4 h-4">
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-6">Recent Orders</h2>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center font-semibold text-purple-700 text-sm">JD</div>
+                <div>
+                  <p class="font-medium text-gray-800">John Doe</p>
+                  <p class="text-xs text-gray-500">Order #TKP-2026-001</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-semibold text-gray-800">$329.98</p>
+                <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Processing</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center font-semibold text-green-700 text-sm">SM</div>
+                <div>
+                  <p class="font-medium text-gray-800">Sarah Miller</p>
+                  <p class="text-xs text-gray-500">Order #TKP-2026-002</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-semibold text-gray-800">$89.99</p>
+                <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Delivered</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center font-semibold text-orange-700 text-sm">RW</div>
+                <div>
+                  <p class="font-medium text-gray-800">Robert Wilson</p>
+                  <p class="text-xs text-gray-500">Order #TKP-2026-003</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-semibold text-gray-800">$449.98</p>
+                <span class="text-xs font-medium text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">Shipped</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="addProductModal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0" onclick="closeAddProductModal()"></div>
+    <div class="relative flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-8 relative animate-fade-in">
+        <button onclick="closeAddProductModal()" class="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-lg transition">
+          <img src="assets/icons/close.svg" alt="close" class="w-5 h-5">
+        </button>
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Add New Product</h2>
+
+        <form id="addProductForm" onsubmit="handleAddProduct(event)" class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
+            <input type="text" id="productName" placeholder="Enter product name" required
+              class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+              <select id="productCategory" required
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg bg-white">
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home">Home</option>
+                <option value="Sports">Sports</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Books">Books</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Price ($)</label>
+              <input type="number" id="productPrice" placeholder="0.00" step="0.01" required
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
+              <input type="number" id="productStock" placeholder="0" required
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">SKU</label>
+              <input type="text" id="productSku" placeholder="TKP-XXX-000"
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <textarea id="productDescription" rows="4" placeholder="Enter product description" required
+              class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Product Image</label>
+            <div class="border-2 border-dashed border-gray-200 rounded-lg p-8 text-center hover:border-purple-300 transition cursor-pointer" onclick="document.getElementById('productImage').click()">
+              <img src="assets/icons/upload.svg" alt="upload" class="w-10 h-10 mx-auto mb-3 opacity-40">
+              <p class="text-sm text-gray-500">Click to upload or drag and drop</p>
+              <p class="text-xs text-gray-400 mt-1">PNG, JPG, WEBP up to 5MB</p>
+              <input type="file" id="productImage" accept="image/*" class="hidden">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+            <div class="flex gap-4">
+              <label class="flex items-center gap-2">
+                <input type="radio" name="status" value="active" checked class="text-purple-600 focus:ring-purple-500">
+                <span class="text-sm text-gray-600">Active</span>
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="status" value="draft" class="text-purple-600 focus:ring-purple-500">
+                <span class="text-sm text-gray-600">Draft</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-4">
+            <button type="submit" class="btn-primary flex-1 py-3 text-white font-semibold rounded-lg">
+              Add Product
+            </button>
+            <button type="button" onclick="closeAddProductModal()" class="btn-secondary flex-1 py-3 font-semibold rounded-lg">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    function openAddProductModal() {
+      document.getElementById('addProductModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAddProductModal() {
+      document.getElementById('addProductModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function handleAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById('productName').value;
+      const category = document.getElementById('productCategory').value;
+      const price = document.getElementById('productPrice').value;
+      const stock = document.getElementById('productStock').value;
+
+      // Add row to table
+      const tbody = document.getElementById('productTableBody');
+      const newRow = document.createElement('tr');
+      newRow.className = 'border-b border-gray-50 hover:bg-purple-50/50 transition animate-fade-in';
+      newRow.innerHTML = `
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+              <img src="assets/icons/package.svg" alt="product" class="w-5 h-5 opacity-60">
+            </div>
+            <span class="font-medium text-gray-800">${name}</span>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-gray-600">${category}</td>
+        <td class="py-3 px-4 font-medium text-gray-800">$${parseFloat(price).toFixed(2)}</td>
+        <td class="py-3 px-4 text-gray-600">${stock}</td>
+        <td class="py-3 px-4">
+          <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Active</span>
+        </td>
+        <td class="py-3 px-4 text-right">
+          <button class="p-1.5 hover:bg-purple-100 rounded transition" title="Edit">
+            <img src="assets/icons/edit.svg" alt="edit" class="w-4 h-4">
+          </button>
+          <button class="p-1.5 hover:bg-red-100 rounded transition" title="Delete">
+            <img src="assets/icons/trash.svg" alt="delete" class="w-4 h-4">
+          </button>
+        </td>
+      `;
+      tbody.insertBefore(newRow, tbody.firstChild);
+
+      // Reset form and close modal
+      document.getElementById('addProductForm').reset();
+      closeAddProductModal();
+      alert('Product added successfully!');
+    }
+  </script>
+</body>
+</html>

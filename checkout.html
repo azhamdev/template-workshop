@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokopaedi - Checkout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purple: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+              950: '#3b0764',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-purple-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
+          Tokopaedi
+        </a>
+        <div class="flex items-center gap-4">
+          <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-purple-600 transition">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Checkout Progress -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex items-center justify-center gap-4 mb-12">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+        <span class="text-sm font-medium text-purple-600">Cart</span>
+      </div>
+      <div class="w-16 h-0.5 bg-purple-200"></div>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-purple-200 text-purple-600 rounded-full flex items-center justify-center text-sm font-bold">2</div>
+        <span class="text-sm font-medium text-gray-400">Shipping</span>
+      </div>
+      <div class="w-16 h-0.5 bg-gray-200"></div>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-gray-200 text-gray-400 rounded-full flex items-center justify-center text-sm font-bold">3</div>
+        <span class="text-sm font-medium text-gray-400">Payment</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="grid lg:grid-cols-3 gap-8">
+      
+      <!-- Cart Items & Shipping -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Cart Items -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <img src="assets/icons/cart.svg" alt="cart" class="w-6 h-6">
+            Shopping Cart (3 items)
+          </h2>
+
+          <div class="space-y-4" id="cartItems">
+            <!-- Cart Item 1 -->
+            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
+              <div class="w-20 h-20 bg-white rounded-lg p-2 flex-shrink-0">
+                <img src="assets/images/product-1.png" alt="Wireless Headphones" class="w-full h-full object-contain">
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-medium text-gray-800 truncate">Wireless Headphones Pro</h3>
+                <p class="text-sm text-gray-500">Color: Black</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center text-sm hover:bg-purple-50 transition">-</button>
+                  <span class="text-sm font-medium w-6 text-center">1</span>
+                  <button class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center text-sm hover:bg-purple-50 transition">+</button>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-purple-700">$149.99</p>
+                <button class="text-sm text-red-500 hover:text-red-600 mt-1">Remove</button>
+              </div>
+            </div>
+
+            <!-- Cart Item 2 -->
+            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
+              <div class="w-20 h-20 bg-white rounded-lg p-2 flex-shrink-0">
+                <img src="assets/images/product-2.png" alt="Smart Watch" class="w-full h-full object-contain">
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-medium text-gray-800 truncate">Smart Watch Ultra</h3>
+                <p class="text-sm text-gray-500">Color: Silver</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center text-sm hover:bg-purple-50 transition">-</button>
+                  <span class="text-sm font-medium w-6 text-center">1</span>
+                  <button class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center text-sm hover:bg-purple-50 transition">+</button>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-purple-700">$299.99</p>
+                <button class="text-sm text-red-500 hover:text-red-600 mt-1">Remove</button>
+              </div>
+            </div>
+
+            <!-- Cart Item 3 -->
+            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
+              <div class="w-20 h-20 bg-white rounded-lg p-2 flex-shrink-0">
+                <img src="assets/images/product-3.png" alt="Running Shoes" class="w-full h-full object-contain">
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-medium text-gray-800 truncate">Running Shoes Air Max</h3>
+                <p class="text-sm text-gray-500">Size: 42, Color: White</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center text-sm hover:bg-purple-50 transition">-</button>
+                  <span class="text-sm font-medium w-6 text-center">2</span>
+                  <button class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center text-sm hover:bg-purple-50 transition">+</button>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-purple-700">$179.98</p>
+                <button class="text-sm text-red-500 hover:text-red-600 mt-1">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Information -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <img src="assets/icons/truck.svg" alt="shipping" class="w-6 h-6">
+            Shipping Information
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+              <input type="text" placeholder="John" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+              <input type="text" placeholder="Doe" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+              <input type="text" placeholder="123 Main Street" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
+              <input type="text" placeholder="Jakarta" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Postal Code</label>
+              <input type="text" placeholder="12345" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+              <input type="tel" placeholder="+62 812 3456 7890" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input type="email" placeholder="john@example.com" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+          </div>
+
+          <!-- Shipping Method -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-700 mb-3">Shipping Method</label>
+            <div class="space-y-3">
+              <label class="flex items-center justify-between p-4 border border-purple-200 bg-purple-50 rounded-xl cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="shipping" checked class="text-purple-600 focus:ring-purple-500">
+                  <div>
+                    <p class="font-medium text-gray-800">Express Shipping</p>
+                    <p class="text-sm text-gray-500">1-2 business days</p>
+                  </div>
+                </div>
+                <span class="font-semibold text-purple-700">$12.99</span>
+              </label>
+              <label class="flex items-center justify-between p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-purple-200 transition">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="shipping" class="text-purple-600 focus:ring-purple-500">
+                  <div>
+                    <p class="font-medium text-gray-800">Standard Shipping</p>
+                    <p class="text-sm text-gray-500">3-5 business days</p>
+                  </div>
+                </div>
+                <span class="font-semibold text-gray-700">$5.99</span>
+              </label>
+              <label class="flex items-center justify-between p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-purple-200 transition">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="shipping" class="text-purple-600 focus:ring-purple-500">
+                  <div>
+                    <p class="font-medium text-gray-800">Free Shipping</p>
+                    <p class="text-sm text-gray-500">7-10 business days</p>
+                  </div>
+                </div>
+                <span class="font-semibold text-green-600">Free</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <img src="assets/icons/credit-card.svg" alt="payment" class="w-6 h-6">
+            Payment Method
+          </h2>
+
+          <div class="space-y-3 mb-6">
+            <label class="flex items-center gap-3 p-4 border border-purple-200 bg-purple-50 rounded-xl cursor-pointer">
+              <input type="radio" name="payment" checked class="text-purple-600 focus:ring-purple-500">
+              <span class="font-medium text-gray-800">Credit / Debit Card</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-purple-200 transition">
+              <input type="radio" name="payment" class="text-purple-600 focus:ring-purple-500">
+              <span class="font-medium text-gray-800">Bank Transfer</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-purple-200 transition">
+              <input type="radio" name="payment" class="text-purple-600 focus:ring-purple-500">
+              <span class="font-medium text-gray-800">E-Wallet (GoPay, OVO, Dana)</span>
+            </label>
+          </div>
+
+          <!-- Card Details -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Card Number</label>
+              <input type="text" placeholder="1234 5678 9012 3456" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                <input type="text" placeholder="MM/YY" 
+                  class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">CVV</label>
+                <input type="text" placeholder="123" 
+                  class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Cardholder Name</label>
+              <input type="text" placeholder="JOHN DOE" 
+                class="form-input w-full px-4 py-3 border border-gray-200 rounded-lg">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 sticky top-24">
+          <h2 class="text-xl font-bold text-gray-800 mb-6">Order Summary</h2>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between text-gray-600">
+              <span>Subtotal (4 items)</span>
+              <span class="font-medium">$629.96</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Shipping</span>
+              <span class="font-medium">$12.99</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Tax</span>
+              <span class="font-medium">$63.00</span>
+            </div>
+            <div class="flex justify-between text-green-600">
+              <span>Discount</span>
+              <span class="font-medium">-$50.00</span>
+            </div>
+          </div>
+
+          <!-- Coupon -->
+          <div class="mt-4 pt-4 border-t border-gray-100">
+            <div class="flex gap-2">
+              <input type="text" placeholder="Coupon code" 
+                class="form-input flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm">
+              <button class="bg-purple-100 text-purple-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-200 transition">
+                Apply
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-gray-100">
+            <div class="flex justify-between items-center">
+              <span class="text-lg font-bold text-gray-800">Total</span>
+              <span class="text-2xl font-bold text-purple-700">$655.95</span>
+            </div>
+          </div>
+
+          <button onclick="placeOrder()" class="btn-primary w-full py-4 text-white font-semibold rounded-xl mt-6 text-lg">
+            Place Order
+          </button>
+
+          <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+            <img src="assets/icons/shield.svg" alt="secure" class="w-4 h-4 opacity-50">
+            <span>Secure checkout powered by SSL encryption</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    function placeOrder() {
+      if (confirm('Confirm your order of $655.95?')) {
+        alert('Order placed successfully! Thank you for shopping with Tokopaedi.');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>
